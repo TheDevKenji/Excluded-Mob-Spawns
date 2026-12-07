@@ -16,7 +16,16 @@ public final class BorderConfig {
     public static final ForgeConfigSpec.IntValue MAX_POINTS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOCKED_SPAWN_TYPES;
 
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> HOSTILE_INCLUDE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> HOSTILE_EXCLUDE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> NEUTRAL_INCLUDE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> NEUTRAL_EXCLUDE;
+
     private static volatile Set<MobSpawnType> cachedSpawnTypes;
+    private static volatile EntityList hostileInclude;
+    private static volatile EntityList hostileExclude;
+    private static volatile EntityList neutralInclude;
+    private static volatile EntityList neutralExclude;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -38,6 +47,22 @@ public final class BorderConfig {
                         () -> List.of("NATURAL", "CHUNK_GENERATION", "PATROL", "REINFORCEMENT", "EVENT"),
                         o -> o instanceof String s && parse(s) != null);
         b.pop();
+
+        b.push("mobs");
+        b.comment("Fine-tune which mobs borders block. Entries are entity ids (\"minecraft:wolf\") or entity",
+                "tags (\"#minecraft:raiders\"). Each list only applies to mobs of its own kind: a hostile mob in a",
+                "neutral list (or the other way round) is ignored, and so are unknown ids.",
+                "These lists add to the matching entity tags #excluded_mob_spawns:<list_name>.",
+                "Animals (breedable or water mobs that aren't enemies) are never blocked unless included.");
+        HOSTILE_INCLUDE = entityList(b, "hostileInclude",
+                "Hostile mobs that would NOT be blocked (because they count as animals) but should be.");
+        HOSTILE_EXCLUDE = entityList(b, "hostileExclude",
+                "Hostile mobs that would be blocked but should be allowed to spawn.");
+        NEUTRAL_INCLUDE = entityList(b, "neutralInclude",
+                "Neutral mobs that would NOT be blocked (e.g. wolves, bees, because they count as animals) but should be.");
+        NEUTRAL_EXCLUDE = entityList(b, "neutralExclude",
+                "Neutral mobs that would be blocked (e.g. endermen) but should be allowed to spawn.");
+        b.pop();
         SPEC = b.build();
     }
 
@@ -56,9 +81,51 @@ public final class BorderConfig {
         return set.contains(type);
     }
 
-    /** Called when the config reloads. */
+    public static EntityList hostileInclude() {
+        EntityList l = hostileInclude;
+        if (l == null) hostileInclude = l = load(HOSTILE_INCLUDE);
+        return l;
+    }
+
+    public static EntityList hostileExclude() {
+        EntityList l = hostileExclude;
+        if (l == null) hostileExclude = l = load(HOSTILE_EXCLUDE);
+        return l;
+    }
+
+    public static EntityList neutralInclude() {
+        EntityList l = neutralInclude;
+        if (l == null) neutralInclude = l = load(NEUTRAL_INCLUDE);
+        return l;
+    }
+
+    public static EntityList neutralExclude() {
+        EntityList l = neutralExclude;
+        if (l == null) neutralExclude = l = load(NEUTRAL_EXCLUDE);
+        return l;
+    }
+
+    /** Called when the config loads or reloads (including edits made in game with Configured). */
     public static void invalidate() {
         cachedSpawnTypes = null;
+        hostileInclude = null;
+        hostileExclude = null;
+        neutralInclude = null;
+        neutralExclude = null;
+    }
+
+    private static ForgeConfigSpec.ConfigValue<List<? extends String>> entityList(ForgeConfigSpec.Builder b, String name, String comment) {
+        // Accept any string: bad entries are skipped when the list is read instead of resetting the option.
+        return b.comment(comment).defineListAllowEmpty(List.of(name), List::of, o -> o instanceof String);
+    }
+
+    private static EntityList load(ForgeConfigSpec.ConfigValue<List<? extends String>> value) {
+        try {
+            return EntityList.parse(value.get());
+        } catch (IllegalStateException notLoaded) {
+            // Config isn't loaded (e.g. no world open yet): behave as if the list were empty.
+            return EntityList.EMPTY;
+        }
     }
 
     private static MobSpawnType parse(String s) {

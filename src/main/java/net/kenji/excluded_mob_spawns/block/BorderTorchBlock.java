@@ -1,12 +1,14 @@
 package net.kenji.excluded_mob_spawns.block;
 
 import net.kenji.excluded_mob_spawns.api.IBorderTorch;
+import net.kenji.excluded_mob_spawns.api.IShaderLightAlias;
 import net.kenji.excluded_mob_spawns.api.SpawnControlLevel;
 import net.kenji.excluded_mob_spawns.border.BorderEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -15,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * soul flame particles, see {@code ModBlocks}); vanilla's soul torch is a plain {@link TorchBlock}
  * instance rather than its own class, so this extends TorchBlock and copies the soul torch's properties.
  */
-public class BorderTorchBlock extends TorchBlock implements IBorderTorch {
+public class BorderTorchBlock extends TorchBlock implements IBorderTorch, IShaderLightAlias {
     private final SpawnControlLevel spawnControlLevel;
 
     public BorderTorchBlock(Properties properties, ParticleOptions flameParticle, SpawnControlLevel spawnControlLevel) {
@@ -26,6 +28,12 @@ public class BorderTorchBlock extends TorchBlock implements IBorderTorch {
     @Override
     public SpawnControlLevel getSpawnControlLevel() {
         return spawnControlLevel;
+    }
+
+    /** Shader packs light this like a soul torch (blue). Override for torches that should glow differently. */
+    @Override
+    public BlockState getShaderAlias(BlockState state) {
+        return Blocks.SOUL_TORCH.defaultBlockState();
     }
 
     @Override

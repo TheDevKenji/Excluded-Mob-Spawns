@@ -30,10 +30,8 @@ public final class BorderRenderTypes extends RenderType {
                     .createCompositeState(false));
 
     /**
-     * Edge "beams": thin boxes drawn as ordinary quads. Edges used to be GL lines (RenderType LINES),
-     * but shader packs (Oculus/Iris) replace the vanilla line shader with their own, which transforms
-     * the geometry a second time and produced a ghost copy that followed the camera. Quads go through
-     * the same path as the faces, which shader packs handle correctly.
+     * Edge "beams": thin boxes drawn as ordinary quads, so edges and faces share one well-supported
+     * shader path. (The shader "ghost" was caused by the shadow pass, see ShaderPassCheck, not by lines.)
      */
     public static final RenderType EDGES = create(MobSpawnBorder.MOD_ID + "_edges",
             DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 16384, false, false,

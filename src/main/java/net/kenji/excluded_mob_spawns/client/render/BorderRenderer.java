@@ -9,6 +9,7 @@ import net.kenji.excluded_mob_spawns.api.SpawnControlLevel;
 import net.kenji.excluded_mob_spawns.border.Border;
 import net.kenji.excluded_mob_spawns.border.BorderShape;
 import net.kenji.excluded_mob_spawns.client.ClientBorderCache;
+import net.kenji.excluded_mob_spawns.client.compat.ShaderPassCheck;
 import net.kenji.excluded_mob_spawns.item.WardingWandItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -70,6 +71,9 @@ public final class BorderRenderer {
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+        // With shaders, this stage also fires while the shadow map is drawn (sun's view). Drawing then
+        // produced the ghost border that floated in the sky and followed the camera.
+        if (ShaderPassCheck.isRenderingShadowPass()) return;
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) return;
