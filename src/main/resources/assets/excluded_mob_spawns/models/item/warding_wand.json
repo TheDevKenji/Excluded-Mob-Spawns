@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "excluded_mob_spawns:item/warding_wand"
+  }
+}

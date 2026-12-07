@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=east":  { "model": "excluded_mob_spawns:block/ward_wall_torch" },
+    "facing=north": { "model": "excluded_mob_spawns:block/ward_wall_torch", "y": 270 },
+    "facing=south": { "model": "excluded_mob_spawns:block/ward_wall_torch", "y": 90 },
+    "facing=west":  { "model": "excluded_mob_spawns:block/ward_wall_torch", "y": 180 }
+  }
+}

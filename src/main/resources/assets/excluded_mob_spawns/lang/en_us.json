@@ -1,0 +1,24 @@
+{
+  "itemGroup.excluded_mob_spawns": "Mob Spawn Border",
+  "block.excluded_mob_spawns.ward_torch": "Ward Torch",
+  "block.excluded_mob_spawns.ward_wall_torch": "Ward Torch",
+  "item.excluded_mob_spawns.warding_wand": "Warding Wand",
+  "item.excluded_mob_spawns.warding_wand.tooltip.1": "Right click a Ward Torch to start or edit a border",
+  "item.excluded_mob_spawns.warding_wand.tooltip.2": "Right click the first torch again to finish the loop",
+  "item.excluded_mob_spawns.warding_wand.tooltip.3": "Left click to cancel and revert your changes",
+
+  "message.excluded_mob_spawns.started": "New border started. Right click more torches, then this one again to finish.",
+  "message.excluded_mob_spawns.editing": "Editing border. Right click this torch again to finish.",
+  "message.excluded_mob_spawns.point_added": "Torch added (%s torches)",
+  "message.excluded_mob_spawns.point_removed": "Torch removed (%s torches)",
+  "message.excluded_mob_spawns.completed": "Border saved with %s torches",
+  "message.excluded_mob_spawns.border_removed": "Border removed: fewer than 3 torches left",
+  "message.excluded_mob_spawns.not_enough_points": "A border needs at least 3 torches. Nothing was saved.",
+  "message.excluded_mob_spawns.cancelled": "Border edit cancelled. Changes reverted.",
+  "message.excluded_mob_spawns.wrong_type": "That torch is a different border type",
+  "message.excluded_mob_spawns.point_in_other_border": "That torch already belongs to another border",
+  "message.excluded_mob_spawns.in_use": "Someone else is editing that border",
+  "message.excluded_mob_spawns.too_many_points": "A border can't have more than %s torches",
+  "message.excluded_mob_spawns.too_large": "Border would be wider than %s blocks",
+  "message.excluded_mob_spawns.first_point_broken": "The starting torch was broken. Border edit cancelled."
+}

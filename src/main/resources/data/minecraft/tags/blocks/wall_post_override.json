@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "excluded_mob_spawns:ward_torch",
+    "excluded_mob_spawns:ward_wall_torch"
+  ]
+}

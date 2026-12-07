@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "excluded_mob_spawns:block/ward_torch" }
+  }
+}
