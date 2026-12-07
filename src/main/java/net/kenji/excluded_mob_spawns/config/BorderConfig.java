@@ -16,12 +16,23 @@ public final class BorderConfig {
     public static final ForgeConfigSpec.IntValue MAX_POINTS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOCKED_SPAWN_TYPES;
 
+    public static final ForgeConfigSpec.BooleanValue ACTIVE_IN_CAVES;
+    public static final ForgeConfigSpec.IntValue CAVE_Y_LEVEL;
+    public static final ForgeConfigSpec.BooleanValue NO_SKY_IS_CAVE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CAVE_RULE_DIMENSIONS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_DIMENSIONS;
+    public static final ForgeConfigSpec.BooleanValue BLOCK_NON_LIGHT_SPAWNS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> NON_LIGHT_MOBS;
+
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> HOSTILE_INCLUDE;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> HOSTILE_EXCLUDE;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> NEUTRAL_INCLUDE;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> NEUTRAL_EXCLUDE;
 
     private static volatile Set<MobSpawnType> cachedSpawnTypes;
+    private static volatile EntityList nonLightMobs;
+    private static volatile java.util.Set<String> caveRuleDimensions;
+    private static volatile java.util.Set<String> disabledDimensions;
     private static volatile EntityList hostileInclude;
     private static volatile EntityList hostileExclude;
     private static volatile EntityList neutralInclude;
@@ -40,12 +51,47 @@ public final class BorderConfig {
 
         b.push("spawning");
         BLOCKED_SPAWN_TYPES = b
-                .comment("Spawn reasons that borders block. Values are MobSpawnType names, e.g.",
-                        "NATURAL, CHUNK_GENERATION, SPAWNER, STRUCTURE, PATROL, REINFORCEMENT, EVENT, JOCKEY.",
-                        "Spawn eggs, commands, breeding and conversions are left alone by default.")
+                .comment("Light-based spawn reasons that borders block. Values are MobSpawnType names, e.g.",
+                        "NATURAL, CHUNK_GENERATION, SPAWNER, STRUCTURE, JOCKEY.",
+                        "Mob spawners (SPAWNER), spawn eggs, commands, breeding and conversions are left alone by default.",
+                        "Non-light spawns (patrols, raids, reinforcements, summons, phantoms...) are controlled by",
+                        "blockNonLightSpawns instead, whatever this list says.")
                 .defineListAllowEmpty(List.of("blockedSpawnTypes"),
-                        () -> List.of("NATURAL", "CHUNK_GENERATION", "PATROL", "REINFORCEMENT", "EVENT"),
+                        () -> List.of("NATURAL", "CHUNK_GENERATION"),
                         o -> o instanceof String s && parse(s) != null);
+        BLOCK_NON_LIGHT_SPAWNS = b
+                .comment("Whether borders also block spawns that don't depend on darkness: raids and patrols (EVENT, PATROL),",
+                        "zombie reinforcements (REINFORCEMENT), summons such as wardens, vexes and iron golems",
+                        "(TRIGGERED, MOB_SUMMONED), and mobs listed in nonLightMobs / #excluded_mob_spawns:non_light_spawns",
+                        "(phantoms by default). Default false: these can still spawn inside borders.")
+                .define("blockNonLightSpawns", false);
+        NON_LIGHT_MOBS = b
+                .comment("Extra mobs whose natural spawns ignore light and should count as non-light spawns",
+                        "(entity ids or #tags). Adds to the #excluded_mob_spawns:non_light_spawns tag, which holds phantoms.")
+                .defineListAllowEmpty(List.of("nonLightMobs"), List::of, o -> o instanceof String);
+        b.pop();
+
+        b.push("areas");
+        ACTIVE_IN_CAVES = b
+                .comment("Excluded Mob Spawns Active In Caves: whether borders also block spawns below caveYLevel.",
+                        "Default false, so caves under a border still spawn mobs normally. When false, the Warding Wand",
+                        "also refuses torches placed below caveYLevel.")
+                .define("activeInCaves", false);
+        CAVE_Y_LEVEL = b
+                .comment("Cave Y Level: spawns below this Y count as cave spawns. Raise or lower it for world generation",
+                        "mods that change cave heights. Borders are also drawn down to this level.")
+                .defineInRange("caveYLevel", 50, -2048, 2048);
+        NO_SKY_IS_CAVE = b
+                .comment("Also treat spawn spots that can't see the sky as caves, even above caveYLevel (catches mountain",
+                        "caves and overhangs). Off by default because it also affects roofed buildings.")
+                .define("noSkyAccessIsCave", false);
+        CAVE_RULE_DIMENSIONS = b
+                .comment("Dimensions where the cave rules above apply. Elsewhere borders cover every Y level.",
+                        "The Nether and End are left out by default because their layout has no surface/cave split.")
+                .defineListAllowEmpty(List.of("caveRuleDimensions"), () -> List.of("minecraft:overworld"), o -> o instanceof String);
+        DISABLED_DIMENSIONS = b
+                .comment("Dimensions where borders never block spawns (they can still be built and are still drawn).")
+                .defineListAllowEmpty(List.of("disabledDimensions"), List::of, o -> o instanceof String);
         b.pop();
 
         b.push("mobs");
@@ -81,6 +127,24 @@ public final class BorderConfig {
         return set.contains(type);
     }
 
+    public static EntityList nonLightMobs() {
+        EntityList l = nonLightMobs;
+        if (l == null) nonLightMobs = l = load(NON_LIGHT_MOBS);
+        return l;
+    }
+
+    public static java.util.Set<String> caveRuleDimensions() {
+        java.util.Set<String> s = caveRuleDimensions;
+        if (s == null) caveRuleDimensions = s = loadStrings(CAVE_RULE_DIMENSIONS);
+        return s;
+    }
+
+    public static java.util.Set<String> disabledDimensions() {
+        java.util.Set<String> s = disabledDimensions;
+        if (s == null) disabledDimensions = s = loadStrings(DISABLED_DIMENSIONS);
+        return s;
+    }
+
     public static EntityList hostileInclude() {
         EntityList l = hostileInclude;
         if (l == null) hostileInclude = l = load(HOSTILE_INCLUDE);
@@ -108,6 +172,9 @@ public final class BorderConfig {
     /** Called when the config loads or reloads (including edits made in game with Configured). */
     public static void invalidate() {
         cachedSpawnTypes = null;
+        nonLightMobs = null;
+        caveRuleDimensions = null;
+        disabledDimensions = null;
         hostileInclude = null;
         hostileExclude = null;
         neutralInclude = null;
@@ -117,6 +184,19 @@ public final class BorderConfig {
     private static ForgeConfigSpec.ConfigValue<List<? extends String>> entityList(ForgeConfigSpec.Builder b, String name, String comment) {
         // Accept any string: bad entries are skipped when the list is read instead of resetting the option.
         return b.comment(comment).defineListAllowEmpty(List.of(name), List::of, o -> o instanceof String);
+    }
+
+    private static java.util.Set<String> loadStrings(ForgeConfigSpec.ConfigValue<List<? extends String>> value) {
+        try {
+            java.util.Set<String> out = new java.util.HashSet<>();
+            for (String str : value.get()) {
+                net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(str.trim());
+                if (id != null) out.add(id.toString());
+            }
+            return java.util.Set.copyOf(out);
+        } catch (IllegalStateException notLoaded) {
+            return java.util.Set.of();
+        }
     }
 
     private static EntityList load(ForgeConfigSpec.ConfigValue<List<? extends String>> value) {

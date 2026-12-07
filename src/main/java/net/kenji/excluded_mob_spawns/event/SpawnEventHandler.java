@@ -5,7 +5,11 @@ import net.kenji.excluded_mob_spawns.api.SpawnControlLevel;
 import net.kenji.excluded_mob_spawns.border.Border;
 import net.kenji.excluded_mob_spawns.border.BorderSavedData;
 import net.kenji.excluded_mob_spawns.config.BorderConfig;
+import net.kenji.excluded_mob_spawns.border.SpawnAreaRules;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -29,7 +33,7 @@ public final class SpawnEventHandler {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onPositionCheck(MobSpawnEvent.PositionCheck event) {
         if (event.getResult() == Event.Result.DENY) return;
-        if (isBlocked(event.getLevel(), event.getEntity(), event.getX(), event.getZ(), event.getSpawnType())) {
+        if (isBlocked(event.getLevel(), event.getEntity(), event.getX(), event.getY(), event.getZ(), event.getSpawnType())) {
             event.setResult(Event.Result.DENY);
         }
     }
@@ -37,14 +41,28 @@ public final class SpawnEventHandler {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onFinalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
         if (event.isSpawnCancelled()) return;
-        if (isBlocked(event.getLevel(), event.getEntity(), event.getX(), event.getZ(), event.getSpawnType())) {
+        if (isBlocked(event.getLevel(), event.getEntity(), event.getX(), event.getY(), event.getZ(), event.getSpawnType())) {
             event.setSpawnCancelled(true);
         }
     }
 
-    private static boolean isBlocked(ServerLevelAccessor accessor, Mob mob, double x, double z, MobSpawnType type) {
-        if (type == null || !BorderConfig.isBlockedSpawnType(type)) return false;
-        BorderSavedData data = BorderSavedData.getLoaded(accessor.getLevel().dimension());
+    private static boolean isBlocked(ServerLevelAccessor accessor, Mob mob, double x, double y, double z, MobSpawnType type) {
+        if (type == null) return false;
+        // Mob spawners always work unless SPAWNER is added to blockedSpawnTypes.
+        if (type == MobSpawnType.SPAWNER && !BorderConfig.isBlockedSpawnType(type)) return false;
+        if (SpawnAreaRules.isNonLightSpawn(mob, type)) {
+            // Raids, patrols, phantoms...: allowed unless the config says otherwise.
+            if (!SpawnAreaRules.blockNonLightSpawns()) return false;
+        } else if (!BorderConfig.isBlockedSpawnType(type)) {
+            return false;
+        }
+        ResourceKey<Level> dimension = accessor.getLevel().dimension();
+        if (SpawnAreaRules.isDisabledDimension(dimension)) return false;
+        if (SpawnAreaRules.isCaveRuleActive(dimension)
+                && SpawnAreaRules.isInCave(accessor, BlockPos.containing(x, y, z))) {
+            return false;
+        }
+        BorderSavedData data = BorderSavedData.getLoaded(dimension);
         if (data == null) return false;
         for (Border border : data.getBordersAt(Mth.floor(x), Mth.floor(z))) {
             SpawnControlLevel level = border.getSpawnControlLevel();

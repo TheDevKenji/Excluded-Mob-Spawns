@@ -8,6 +8,7 @@ import net.kenji.excluded_mob_spawns.MobSpawnBorder;
 import net.kenji.excluded_mob_spawns.api.SpawnControlLevel;
 import net.kenji.excluded_mob_spawns.border.Border;
 import net.kenji.excluded_mob_spawns.border.BorderShape;
+import net.kenji.excluded_mob_spawns.border.SpawnAreaRules;
 import net.kenji.excluded_mob_spawns.client.ClientBorderCache;
 import net.kenji.excluded_mob_spawns.client.compat.ShaderPassCheck;
 import net.kenji.excluded_mob_spawns.item.WardingWandItem;
@@ -42,7 +43,8 @@ import java.util.WeakHashMap;
  * </ul>
  *
  * Borders ignore Y, so the volume is only a visual band: from one block below the lowest torch to
- * {@link #WALL_HEIGHT} blocks above the highest one.
+ * {@link #WALL_HEIGHT} blocks above the highest one. Where the cave rule applies the bottom is the
+ * configured cave Y level instead, since borders don't reach below it.
  */
 @Mod.EventBusSubscriber(modid = MobSpawnBorder.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class BorderRenderer {
@@ -134,7 +136,13 @@ public final class BorderRenderer {
             minY = Math.min(minY, p.getY());
             maxY = Math.max(maxY, p.getY());
         }
-        items.add(new Item(shape, pts, minY - 1 + 0.01, maxY + WALL_HEIGHT, color, firstIndex));
+        double bottom = minY - 1;
+        net.minecraft.client.multiplayer.ClientLevel level = Minecraft.getInstance().level;
+        if (level != null && SpawnAreaRules.isCaveRuleActive(level.dimension())) {
+            // Borders stop at the cave level, so draw them down to it.
+            bottom = SpawnAreaRules.caveYLevel();
+        }
+        items.add(new Item(shape, pts, bottom + 0.01, maxY + WALL_HEIGHT, color, firstIndex));
     }
 
     private static int colorOf(Border border) {

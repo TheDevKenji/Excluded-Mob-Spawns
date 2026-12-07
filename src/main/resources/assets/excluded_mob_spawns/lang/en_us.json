@@ -6,7 +6,6 @@
   "item.excluded_mob_spawns.warding_wand.tooltip.1": "Right click a Ward Torch to start or edit a border",
   "item.excluded_mob_spawns.warding_wand.tooltip.2": "Right click the first torch again to finish the loop",
   "item.excluded_mob_spawns.warding_wand.tooltip.3": "Left click to cancel and revert your changes",
-
   "message.excluded_mob_spawns.started": "New border started. Right click more torches, then this one again to finish.",
   "message.excluded_mob_spawns.editing": "Editing border. Right click this torch again to finish.",
   "message.excluded_mob_spawns.point_added": "Torch added (%s torches)",
@@ -20,5 +19,6 @@
   "message.excluded_mob_spawns.in_use": "Someone else is editing that border",
   "message.excluded_mob_spawns.too_many_points": "A border can't have more than %s torches",
   "message.excluded_mob_spawns.too_large": "Border would be wider than %s blocks",
-  "message.excluded_mob_spawns.first_point_broken": "The starting torch was broken. Border edit cancelled."
+  "message.excluded_mob_spawns.first_point_broken": "The starting torch was broken. Border edit cancelled.",
+  "message.excluded_mob_spawns.below_cave_level": "This torch is below the cave level (Y %s), where borders don't apply"
 }

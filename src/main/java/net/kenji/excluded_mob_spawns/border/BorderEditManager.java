@@ -38,6 +38,14 @@ public final class BorderEditManager {
         BorderSavedData data = BorderSavedData.get(level);
         BorderEditSession session = SESSIONS.get(player.getUUID());
 
+        // With cave spawns left alone, torches below the cave level can't be used (removing one already
+        // in the current edit is still allowed).
+        if (SpawnAreaRules.isCaveRuleActive(level.dimension()) && pos.getY() < SpawnAreaRules.caveYLevel()
+                && (session == null || !session.contains(pos))) {
+            msg(player, "message.excluded_mob_spawns.below_cave_level", ChatFormatting.RED, SpawnAreaRules.caveYLevel());
+            return;
+        }
+
         if (session == null) {
             startSession(player, level, pos, type, data);
             return;
