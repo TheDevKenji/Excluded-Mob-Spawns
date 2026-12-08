@@ -1,0 +1,27 @@
+{
+  "name": "Editing A Zone",
+  "icon": "excluded_mob_spawns:warding_wand",
+  "category": "excluded_mob_spawns:setup/editing",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "To change a finished zone, $(k:use) the $(item)Warding Wand$() on any of its torches. That torch becomes the first torch for this edit, so clicking it again saves your changes.$(br2)The zone keeps protecting its old area while you edit. The new shape only takes effect when you finish.",
+      "title": "Editing A Zone"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When you add a torch to an existing zone, it's slotted into the nearest edge rather than the end of the loop. This keeps the shape tidy when you extend a zone.$(br2)Only one player can edit a zone at a time. Torches already used by a different zone of the same type can't be added.",
+      "title": "Adding To A Zone"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/border_editing_neighbours.png"
+      ],
+      "title": "Editing",
+      "border": true,
+      "text": "The zone being edited in yellow, a neighbouring zone in its own colour."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Editing & Removing",
+  "description": "Changing or removing a zone you've already made.",
+  "icon": "minecraft:writable_book",
+  "sortnum": 2,
+  "parent": "excluded_mob_spawns:setup"
+}

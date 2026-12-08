@@ -1,0 +1,13 @@
+{
+  "name": "Torch Types",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "category": "excluded_mob_spawns:zones/types",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every kind of torch makes its own $(l)type$() of zone. Zones of different types never interact: they can overlap, and a torch can only join zones of its own type.$(br2)Each type has its own spawn rules and colour. The $(item)Ward Torch$() blocks hostile and neutral mobs, and its zones are drawn in cyan.",
+      "title": "Torch Types"
+    }
+  ]
+}

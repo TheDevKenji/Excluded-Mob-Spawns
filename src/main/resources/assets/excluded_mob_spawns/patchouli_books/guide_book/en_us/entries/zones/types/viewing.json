@@ -1,0 +1,22 @@
+{
+  "name": "Viewing Zones",
+  "icon": "minecraft:spyglass",
+  "category": "excluded_mob_spawns:zones/types",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hold the $(item)Warding Wand$() to see every zone nearby, drawn as see-through walls with a lid on top, in the colour of its torch type.$(br2)While editing, your zone is yellow and other zones of the same type are shown in their own colour, so you can see what's around you.",
+      "title": "Viewing Zones"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/wand_view.png"
+      ],
+      "title": "Holding The Wand",
+      "border": true,
+      "text": "Zones shown while holding the Warding Wand."
+    }
+  ]
+}

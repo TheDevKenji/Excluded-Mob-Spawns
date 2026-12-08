@@ -1,0 +1,17 @@
+{
+  "name": "Mob Lists",
+  "icon": "minecraft:name_tag",
+  "category": "excluded_mob_spawns:misc/config",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Four lists fine-tune which mobs are blocked:$(li)$(l)hostileExclude$(), $(l)neutralExclude$(): mobs that would be blocked but should spawn.$(li)$(l)hostileInclude$(), $(l)neutralInclude$(): mobs that are let through as animals but should be blocked.",
+      "title": "[mobs]"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each list only applies to its own kind of mob. A hostile mob in a neutral list is ignored, and so are passive mobs.$(br2)For example, add $(o)minecraft:wolf$() to $(l)neutralInclude$() to stop wolves spawning in zones, or $(o)minecraft:enderman$() to $(l)neutralExclude$() to let endermen in."
+    }
+  ]
+}

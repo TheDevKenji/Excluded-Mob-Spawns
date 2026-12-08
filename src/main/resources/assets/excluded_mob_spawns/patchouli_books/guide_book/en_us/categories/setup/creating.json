@@ -1,0 +1,7 @@
+{
+  "name": "Creating A Zone",
+  "description": "Linking torches into a loop with the Warding Wand.",
+  "icon": "excluded_mob_spawns:warding_wand",
+  "sortnum": 1,
+  "parent": "excluded_mob_spawns:setup"
+}

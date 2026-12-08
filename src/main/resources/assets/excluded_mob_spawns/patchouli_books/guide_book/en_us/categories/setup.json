@@ -1,0 +1,6 @@
+{
+  "name": "Setting Up An Exclusion Zone",
+  "description": "Everything you need to build your first exclusion zone, step by step.",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "sortnum": 0
+}

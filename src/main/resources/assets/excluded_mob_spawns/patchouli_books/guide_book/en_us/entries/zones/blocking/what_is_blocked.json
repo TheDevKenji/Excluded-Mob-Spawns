@@ -1,0 +1,18 @@
+{
+  "name": "What Is Blocked",
+  "icon": "minecraft:zombie_head",
+  "category": "excluded_mob_spawns:zones/blocking",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones made with $(item)Ward Torches$() stop $(l)hostile$() and $(l)neutral$() mobs from spawning naturally inside them, even in the dark.$(li)$(l)Hostile:$() attacks you unprompted, like zombies, skeletons and creepers.$(li)$(l)Neutral:$() only attacks when provoked, like endermen and zombified piglins.",
+      "title": "What Is Blocked"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Animals are safe.$() Breedable and water mobs that aren't monsters still spawn normally, even neutral ones like wolves, bees, llamas and dolphins. Hoglins count as monsters, so they're blocked.$(br2)Server owners can change which mobs count using $(l:misc/config/mob_lists)mob lists$(/l).",
+      "title": "Animals"
+    }
+  ]
+}

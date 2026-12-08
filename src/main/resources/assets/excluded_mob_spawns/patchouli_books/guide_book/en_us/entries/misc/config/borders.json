@@ -1,0 +1,13 @@
+{
+  "name": "Zone Limits",
+  "icon": "minecraft:oak_fence",
+  "category": "excluded_mob_spawns:misc/config",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)maxBorderSpan$() (default 256)$(br)The widest a single zone can be on the X or Z axis, in blocks. Range 3 to 2048.$(br2)$(l)maxPoints$() (default 128)$(br)The most torches one zone can have. Range 3 to 4096.",
+      "title": "[borders]"
+    }
+  ]
+}

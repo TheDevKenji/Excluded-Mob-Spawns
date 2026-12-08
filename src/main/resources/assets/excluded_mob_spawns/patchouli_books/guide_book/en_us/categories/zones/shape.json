@@ -1,0 +1,7 @@
+{
+  "name": "Zone Shape",
+  "description": "How the torches turn into an area.",
+  "icon": "minecraft:map",
+  "sortnum": 0,
+  "parent": "excluded_mob_spawns:zones"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Tips & Troubleshooting",
+  "description": "Common questions and fixes.",
+  "icon": "minecraft:lantern",
+  "sortnum": 3,
+  "parent": "excluded_mob_spawns:misc"
+}

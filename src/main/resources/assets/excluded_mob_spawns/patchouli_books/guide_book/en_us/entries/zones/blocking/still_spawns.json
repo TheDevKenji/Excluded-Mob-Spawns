@@ -1,0 +1,17 @@
+{
+  "name": "What Still Spawns",
+  "icon": "minecraft:spawner",
+  "category": "excluded_mob_spawns:zones/blocking",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones only stop spawns caused by $(l)darkness$(). These still work inside a zone:$(li)Mob spawners.$(li)Spawn eggs and commands.$(li)Breeding and mob conversions.$(li)Raids and pillager patrols.$(li)Zombie reinforcements.$(li)Summoned mobs, such as wardens, vexes and iron golems.$(li)Phantoms.",
+      "title": "What Still Spawns"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Raids, patrols, reinforcements, summons and phantoms are called $(l)non-light spawns$(). Server owners can make zones block those too with $(l:misc/config/spawning)blockNonLightSpawns$(/l).$(br2)Mobs that spawned before the zone was made aren't removed."
+    }
+  ]
+}

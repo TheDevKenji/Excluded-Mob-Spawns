@@ -1,0 +1,26 @@
+{
+  "name": "Placing Ward Torches",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "category": "excluded_mob_spawns:setup/getting_started",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place a $(item)Ward Torch$() at each corner of the area you want to protect. Standing and wall-mounted torches both work.$(br2)Height doesn't matter: torches can sit at different Y levels and the zone still covers the whole area, so place them wherever is convenient.",
+      "title": "Placing Torches"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/torch_placement.png"
+      ],
+      "title": "Corners",
+      "border": true,
+      "text": "Four Ward Torches marking out a square area."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Odd shapes:$() you aren't limited to rectangles. Every torch is a corner point, so L shapes, curves and diagonal edges all work. See $(l:zones/shape/the_area)Zone Shape$(/l).$(br2)$(l)Caves:$() by default, torches placed below the cave level (Y 50) can't be used, because zones don't reach into caves. See $(l:zones/blocking/caves)Caves$(/l)."
+    }
+  ]
+}

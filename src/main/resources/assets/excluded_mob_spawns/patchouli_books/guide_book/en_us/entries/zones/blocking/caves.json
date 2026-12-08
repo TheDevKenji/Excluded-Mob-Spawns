@@ -1,0 +1,26 @@
+{
+  "name": "Caves",
+  "icon": "minecraft:deepslate",
+  "category": "excluded_mob_spawns:zones/blocking",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "By default zones stop at the $(l)cave level$(), Y 50. Spawns below it still happen, so caves under your base keep their mobs.$(br2)Ward Torches below the cave level can't be linked, and zones are drawn down to the cave level so you can see where they end.",
+      "title": "Caves"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/cave_level.png"
+      ],
+      "title": "Cave Level",
+      "border": true,
+      "text": "Spawns below the cave level are not blocked."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This only applies in the Overworld by default. In other dimensions zones cover every height.$(br2)Server owners can turn caves on with $(l:misc/config/areas)activeInCaves$(/l), move the cave level, or treat any spot without sky access as a cave."
+    }
+  ]
+}

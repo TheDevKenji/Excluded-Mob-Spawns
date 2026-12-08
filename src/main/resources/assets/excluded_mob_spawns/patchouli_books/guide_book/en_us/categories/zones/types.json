@@ -1,0 +1,7 @@
+{
+  "name": "Torch Types & Viewing",
+  "description": "Zone types, overlapping zones and seeing your zones.",
+  "icon": "minecraft:spyglass",
+  "sortnum": 2,
+  "parent": "excluded_mob_spawns:zones"
+}

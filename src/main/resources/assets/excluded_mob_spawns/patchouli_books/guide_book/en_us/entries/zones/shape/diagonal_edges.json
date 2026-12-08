@@ -1,0 +1,22 @@
+{
+  "name": "Diagonal Edges",
+  "icon": "minecraft:oak_stairs",
+  "category": "excluded_mob_spawns:zones/shape",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Blocks are square, so a diagonal edge is turned into a staircase of whole blocks.$(br2)A perfect 45 degree edge becomes a clean 1x1 zigzag. Other angles become evenly spaced steps that follow the slope of the line, so there are never gaps for mobs to slip through.",
+      "title": "Diagonal Edges"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/staircase_edges.png"
+      ],
+      "title": "Staircase Edge",
+      "border": true,
+      "text": "A diagonal edge drawn as a staircase."
+    }
+  ]
+}

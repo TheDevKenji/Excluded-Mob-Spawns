@@ -1,0 +1,17 @@
+{
+  "name": "About The Config",
+  "icon": "minecraft:paper",
+  "category": "excluded_mob_spawns:misc/config",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "All options are in the $(l)server config$(), saved per world in $(o)saves/<world>/serverconfig/excluded_mob_spawns-server.toml$(). On a server, it's in the server's world folder.$(br2)Mods like $(l)Configured$() can edit it in game. Changes apply straight away.",
+      "title": "About The Config"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lists of mobs accept entity ids like $(o)minecraft:wolf$() or entity tags like $(o)#minecraft:raiders$().$(br2)Bad entries, typos and mobs from mods that aren't installed are skipped quietly, so they never break the config."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Finishing A Zone",
+  "icon": "minecraft:lime_dye",
+  "category": "excluded_mob_spawns:setup/creating",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "To finish, $(k:use) on the $(l)first torch$() again (the green one). The loop closes, the zone is saved and it starts blocking spawns straight away.$(br2)A zone needs at least $(l)3 torches$(). With fewer, nothing is saved.",
+      "title": "Finishing"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/border_completed.png"
+      ],
+      "title": "A Finished Zone",
+      "border": true,
+      "text": "The zone is now active."
+    }
+  ]
+}

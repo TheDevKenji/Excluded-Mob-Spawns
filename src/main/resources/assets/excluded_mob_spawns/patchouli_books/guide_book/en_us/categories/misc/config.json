@@ -1,0 +1,7 @@
+{
+  "name": "Config Options",
+  "description": "Detailed notes on every config option.",
+  "icon": "minecraft:redstone",
+  "sortnum": 0,
+  "parent": "excluded_mob_spawns:misc"
+}

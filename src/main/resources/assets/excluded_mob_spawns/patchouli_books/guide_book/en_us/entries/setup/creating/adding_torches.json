@@ -1,0 +1,27 @@
+{
+  "name": "Adding Torches",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "category": "excluded_mob_spawns:setup/creating",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "While editing, $(k:use) on more $(item)Ward Torches$() to add them. Torches are joined in the order you click them, and the preview always closes back to the first torch so you can see the area you'll get.$(br2)Click a torch that's already part of the zone again to $(l)remove$() it from the zone. The torch itself stays in the world.",
+      "title": "Adding Torches"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/border_in_progress.png"
+      ],
+      "title": "Building The Loop",
+      "border": true,
+      "text": "Each click adds the next corner."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Go around the area in order, clockwise or anticlockwise. Jumping back and forth across the area makes the outline cross itself, which can leave strange shapes.$(br2)A zone can have up to 128 torches and be up to 256 blocks wide by default. Both limits can be changed in the $(l:misc/config/borders)config$(/l).",
+      "title": "Tips"
+    }
+  ]
+}

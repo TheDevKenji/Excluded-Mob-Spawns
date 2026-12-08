@@ -1,0 +1,21 @@
+{
+  "name": "Areas & Caves",
+  "icon": "minecraft:deepslate",
+  "category": "excluded_mob_spawns:misc/config",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)activeInCaves$() (default false)$(br)Whether zones also block spawns below the cave level.$(br2)$(l)caveYLevel$() (default 50)$(br)Spawns below this Y count as cave spawns. Change it for world generation mods with different cave heights.",
+      "title": "[areas]"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)noSkyAccessIsCave$() (default false)$(br)Also treat spots that can't see the sky as caves. Catches mountain caves, but also roofed buildings.$(br2)$(l)caveRuleDimensions$() (default overworld)$(br)Where the cave rules apply."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)disabledDimensions$() (default empty)$(br)Dimensions where zones never block spawns. Zones can still be built and seen there."
+    }
+  ]
+}

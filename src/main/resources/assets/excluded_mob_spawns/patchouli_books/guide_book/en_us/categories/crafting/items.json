@@ -1,0 +1,7 @@
+{
+  "name": "Zone Tools",
+  "description": "Recipes for everything in this mod.",
+  "icon": "minecraft:crafting_table",
+  "sortnum": 0,
+  "parent": "excluded_mob_spawns:crafting"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Entity Tags",
+  "icon": "minecraft:name_tag",
+  "category": "excluded_mob_spawns:misc/datapacks",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Modpacks can make the same changes with entity type tags instead of the config. Each tag adds to its matching config list:$(li)$(o)#excluded_mob_spawns:hostile_include$()$(li)$(o)#excluded_mob_spawns:hostile_exclude$()$(li)$(o)#excluded_mob_spawns:neutral_include$()$(li)$(o)#excluded_mob_spawns:neutral_exclude$()",
+      "title": "Entity Tags"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(o)#excluded_mob_spawns:non_light_spawns$() lists mobs whose natural spawns don't depend on darkness. It contains phantoms by default.$(br2)Tag files go in $(o)data/excluded_mob_spawns/tags/entity_types/$() in a datapack."
+    }
+  ]
+}

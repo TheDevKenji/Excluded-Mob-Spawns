@@ -1,0 +1,17 @@
+{
+  "name": "This Book",
+  "icon": "minecraft:book",
+  "category": "excluded_mob_spawns:crafting/items",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lost this book? Craft a new one from a $(item)Book$() and a $(item)Ward Torch$().",
+      "title": "This Book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "excluded_mob_spawns:guide_book"
+    }
+  ]
+}

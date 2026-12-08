@@ -1,0 +1,17 @@
+{
+  "name": "Troubleshooting",
+  "icon": "minecraft:lantern",
+  "category": "excluded_mob_spawns:misc/tips",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)A torch won't link.$() It may belong to another zone of the same type, be a different torch type, or be below the cave level.$(br2)$(l)Mobs still spawn.$() Check they aren't animals, non-light spawns or in a cave. Spawners always work by default.",
+      "title": "Troubleshooting"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)My zone vanished.$() A zone with fewer than 3 torches left is deleted, so check none were broken.$(br2)$(l)The wand won't break blocks.$() That's on purpose: $(k:attack) is used to cancel editing."
+    }
+  ]
+}

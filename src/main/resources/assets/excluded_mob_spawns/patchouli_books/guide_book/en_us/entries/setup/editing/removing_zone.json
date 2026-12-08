@@ -1,0 +1,13 @@
+{
+  "name": "Removing A Zone",
+  "icon": "minecraft:iron_pickaxe",
+  "category": "excluded_mob_spawns:setup/editing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There are two ways to remove a zone:$(li)Edit it and remove torches until fewer than 3 are left, then click the first torch. The zone is deleted.$(li)Break its torches. Each broken torch is taken out of its zone, and a zone left with fewer than 3 torches disappears.$(br2)Breaking the first torch of a zone you're editing cancels the edit.",
+      "title": "Removing A Zone"
+    }
+  ]
+}

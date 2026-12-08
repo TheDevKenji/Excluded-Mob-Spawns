@@ -1,0 +1,22 @@
+{
+  "name": "Starting A Zone",
+  "icon": "excluded_mob_spawns:warding_wand",
+  "category": "excluded_mob_spawns:setup/creating",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hold the $(item)Warding Wand$() and $(k:use) on a $(item)Ward Torch$(). That torch becomes the $(l)first torch$() of a new zone, and you enter $(l)editing mode$().$(br2)While editing, the zone is drawn as a yellow outline and the first torch gets a $(2)green$() marker. Messages above your hotbar tell you what each click did.",
+      "title": "Starting A Zone"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/border_started.png"
+      ],
+      "title": "Editing Mode",
+      "border": true,
+      "text": "The first torch, marked in green."
+    }
+  ]
+}

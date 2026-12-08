@@ -1,0 +1,22 @@
+{
+  "name": "Shaders",
+  "icon": "minecraft:soul_torch",
+  "category": "excluded_mob_spawns:misc/compat",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "With $(l)Oculus$() installed, shader packs light the $(item)Ward Torch$() blue, just like a soul torch. This works with any pack that colours soul torch light, such as Eclipse and Complementary.$(br2)Zone outlines are drawn so they look correct with shaders on.",
+      "title": "Shaders"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/shader_light.png"
+      ],
+      "title": "Coloured Light",
+      "border": true,
+      "text": "A Ward Torch with shaders on."
+    }
+  ]
+}

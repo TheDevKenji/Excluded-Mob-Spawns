@@ -1,0 +1,7 @@
+{
+  "name": "Datapacks & Tags",
+  "description": "Tweaking the mod with tags instead of the config.",
+  "icon": "minecraft:name_tag",
+  "sortnum": 1,
+  "parent": "excluded_mob_spawns:misc"
+}

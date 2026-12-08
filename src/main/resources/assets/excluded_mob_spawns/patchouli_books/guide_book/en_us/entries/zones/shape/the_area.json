@@ -1,0 +1,27 @@
+{
+  "name": "The Area",
+  "icon": "minecraft:map",
+  "category": "excluded_mob_spawns:zones/shape",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A zone is the area inside the loop of torches, $(l)seen from above$(). Height is ignored: the zone covers every Y level in that area, from the sky down to the cave level.$(br2)The torch columns and the edges count as inside the zone.",
+      "title": "The Area"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "excluded_mob_spawns:textures/gui/patchouli/zone_height.png"
+      ],
+      "title": "Height",
+      "border": true,
+      "text": "The zone reaches up to the sky and down to the cave level."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The loop can be any shape, even one that crosses itself. Every pocket the loop encloses is covered.$(br2)Zones of different torch types can overlap freely. Two zones of the same type can't share a torch, but they can overlap.",
+      "title": "Odd Shapes"
+    }
+  ]
+}

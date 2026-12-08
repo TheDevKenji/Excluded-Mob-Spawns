@@ -1,0 +1,19 @@
+{
+  "name": "Ward Torch",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "category": "excluded_mob_spawns:crafting/items",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "excluded_mob_spawns:ward_torch",
+      "text": "Marks the corners of an exclusion zone. Gives off the same light as a soul torch.",
+      "title": "Ward Torch"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "excluded_mob_spawns:warding_torch",
+      "text": "Makes 3 Ward Torches."
+    }
+  ]
+}

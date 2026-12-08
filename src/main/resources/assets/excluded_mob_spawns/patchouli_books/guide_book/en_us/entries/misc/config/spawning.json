@@ -1,0 +1,17 @@
+{
+  "name": "Spawn Reasons",
+  "icon": "minecraft:spawner",
+  "category": "excluded_mob_spawns:misc/config",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)blockedSpawnTypes$() (default NATURAL, CHUNK_GENERATION)$(br)Which darkness-based spawn reasons zones block. Add $(o)SPAWNER$() to block mob spawners too. Other values include STRUCTURE and JOCKEY.",
+      "title": "[spawning]"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)blockNonLightSpawns$() (default false)$(br)Whether zones also block spawns that don't need darkness: raids, patrols, reinforcements, summons and phantoms.$(br2)$(l)nonLightMobs$() (default empty)$(br)Extra mobs to treat as non-light spawns, on top of phantoms."
+    }
+  ]
+}

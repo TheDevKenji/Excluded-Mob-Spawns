@@ -1,0 +1,7 @@
+{
+  "name": "What Gets Blocked",
+  "description": "Which mobs are stopped, and which spawns still happen.",
+  "icon": "minecraft:barrier",
+  "sortnum": 1,
+  "parent": "excluded_mob_spawns:zones"
+}

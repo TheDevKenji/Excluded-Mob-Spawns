@@ -1,0 +1,7 @@
+{
+  "name": "Compatibility",
+  "description": "Shaders and other mods.",
+  "icon": "minecraft:glass",
+  "sortnum": 2,
+  "parent": "excluded_mob_spawns:misc"
+}

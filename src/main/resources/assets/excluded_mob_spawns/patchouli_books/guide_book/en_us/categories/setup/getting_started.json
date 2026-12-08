@@ -1,0 +1,7 @@
+{
+  "name": "Getting Started",
+  "description": "What you need and where to put it.",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "sortnum": 0,
+  "parent": "excluded_mob_spawns:setup"
+}

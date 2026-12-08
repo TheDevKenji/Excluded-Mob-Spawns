@@ -1,0 +1,13 @@
+{
+  "name": "Cancelling",
+  "icon": "minecraft:barrier",
+  "category": "excluded_mob_spawns:setup/creating",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Changed your mind? $(k:attack) with the $(item)Warding Wand$() while editing. Editing mode ends and every change you made is undone.$(br2)If you were making a new zone, it is never created. If you were editing an existing zone, it goes back exactly to how it was.$(br2)Leaving the game, dying or changing dimension also cancels.",
+      "title": "Cancelling"
+    }
+  ]
+}

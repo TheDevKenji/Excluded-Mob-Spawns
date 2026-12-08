@@ -1,0 +1,25 @@
+{
+  "name": "What You Need",
+  "icon": "excluded_mob_spawns:ward_torch",
+  "category": "excluded_mob_spawns:setup/getting_started",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "An exclusion zone needs two things:$(li)$(item)Ward Torches$(), placed around the edge of the area you want to protect.$(li)A $(item)Warding Wand$(), to link those torches together.$(br2)Recipes for both are in $(l:crafting/items/ward_torch)Crafting Recipes$(/l).",
+      "title": "What You Need"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "excluded_mob_spawns:ward_torch",
+      "text": "Lights up like a soul torch. On its own it does nothing else: it only blocks spawns once it's linked into a zone.",
+      "title": "Ward Torch"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "excluded_mob_spawns:warding_wand",
+      "text": "Links Ward Torches into a zone. $(k:use) on a torch to start or add, $(k:attack) to cancel. It never breaks blocks.",
+      "title": "Warding Wand"
+    }
+  ]
+}
